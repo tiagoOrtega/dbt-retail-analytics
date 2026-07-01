@@ -1,0 +1,558 @@
+{
+  "config": "{\"version\":\"5.66\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"type\":2,\"version\":{\"visual\":\"1.8.87\",\"report\":\"2.0.87\",\"page\":\"1.3.87\"}}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":2,\"objects\":{\"outspacePane\":[{\"properties\":{\"expanded\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "HR",
+      "displayOption": 0,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "HR",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"11beb7ff923b4e83\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":57000,\"width\":1240,\"height\":38}}],\"singleVisual\":{\"visualType\":\"textbox\",\"vcObjects\":{\"general\":[{\"properties\":{}}]}}}",
+          "filters": "[]",
+          "height": 38.00,
+          "width": 1240.00,
+          "x": 20.00,
+          "y": 10.00,
+          "z": 57000.00
+        },
+        {
+          "config": "{\"name\":\"2a02a1019da74fa7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":185,\"z\":61000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"hr.DEPARTMENT_CATEGORY\",\"active\":true}],\"Y\":[{\"queryRef\":\"hr.AVG_ANNUAL_SALARY\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"DEPARTMENT_CATEGORY\"},\"Name\":\"hr.DEPARTMENT_CATEGORY\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"AVG_ANNUAL_SALARY\"},\"Name\":\"hr.AVG_ANNUAL_SALARY\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"AVG_ANNUAL_SALARY\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg Salary by Dept Category'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 185.00,
+          "z": 61000.00
+        },
+        {
+          "config": "{\"name\":\"3e15ddd1c3714273\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":455,\"z\":63000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"hr.DEPARTMENT_NAME\",\"active\":true}],\"Y\":[{\"queryRef\":\"hr.AVG_PERFORMANCE_RATING\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"DEPARTMENT_NAME\"},\"Name\":\"hr.DEPARTMENT_NAME\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"AVG_PERFORMANCE_RATING\"},\"Name\":\"hr.AVG_PERFORMANCE_RATING\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"AVG_PERFORMANCE_RATING\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg Performance by Dept (Top 15)'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 455.00,
+          "z": 63000.00
+        },
+        {
+          "config": "{\"name\":\"499a928d0f2f4c55\",\"layouts\":[{\"id\":0,\"position\":{\"x\":710,\"y\":55,\"z\":53000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"hr.Avg_Performance_Rating\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"Avg Performance Rating\"},\"Name\":\"hr.Avg_Performance_Rating\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg Performance'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 710.00,
+          "y": 55.00,
+          "z": 53000.00
+        },
+        {
+          "config": "{\"name\":\"511284b781644255\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":55,\"z\":47000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"hr.Total_Employees\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"Total Employees\"},\"Name\":\"hr.Total_Employees\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Reviewed'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 20.00,
+          "y": 55.00,
+          "z": 47000.00
+        },
+        {
+          "config": "{\"name\":\"b8b466a7750345e4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":940,\"y\":55,\"z\":55000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"hr.Total_Promotions\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"Total Promotions\"},\"Name\":\"hr.Total_Promotions\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Promotions'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 940.00,
+          "y": 55.00,
+          "z": 55000.00
+        },
+        {
+          "config": "{\"name\":\"bea946d9e2014409\",\"layouts\":[{\"id\":0,\"position\":{\"x\":250,\"y\":55,\"z\":49000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"hr.Active_Employees\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"Active Employees\"},\"Name\":\"hr.Active_Employees\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Active Employees'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 250.00,
+          "y": 55.00,
+          "z": 49000.00
+        },
+        {
+          "config": "{\"name\":\"c5c171f9e402436e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":455,\"z\":65000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"hr.DEPARTMENT_CATEGORY\",\"active\":true}],\"Y\":[{\"queryRef\":\"hr.PROMOTIONS\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"DEPARTMENT_CATEGORY\"},\"Name\":\"hr.DEPARTMENT_CATEGORY\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"PROMOTIONS\"},\"Name\":\"hr.PROMOTIONS\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"PROMOTIONS\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Promotions by Dept Category'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 455.00,
+          "z": 65000.00
+        },
+        {
+          "config": "{\"name\":\"e32fedab7ba247ff\",\"layouts\":[{\"id\":0,\"position\":{\"x\":480,\"y\":55,\"z\":51000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"hr.Avg_Annual_Salary\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"Avg Annual Salary\"},\"Name\":\"hr.Avg_Annual_Salary\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg Salary'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 480.00,
+          "y": 55.00,
+          "z": 51000.00
+        },
+        {
+          "config": "{\"name\":\"fa43f980fe7e44dd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":185,\"z\":59000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"hr.DEPARTMENT_CATEGORY\",\"active\":true}],\"Y\":[{\"queryRef\":\"hr.ACTIVE_EMPLOYEE_COUNT\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"DEPARTMENT_CATEGORY\"},\"Name\":\"hr.DEPARTMENT_CATEGORY\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"ACTIVE_EMPLOYEE_COUNT\"},\"Name\":\"hr.ACTIVE_EMPLOYEE_COUNT\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"ACTIVE_EMPLOYEE_COUNT\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Headcount by Dept Category'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 185.00,
+          "z": 59000.00
+        }
+      ],
+      "width": 960.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Home",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "Home",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"05d7b6c2b9934436\",\"layouts\":[{\"id\":0,\"position\":{\"x\":480,\"y\":55,\"z\":5000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Unique_Customers\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Unique Customers\"},\"Name\":\"fo.Unique_Customers\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Unique Customers'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 480.00,
+          "y": 55.00,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"11d48828827b4978\",\"layouts\":[{\"id\":0,\"position\":{\"x\":710,\"y\":185,\"z\":17000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"inv.Total_Inventory_Value\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"Total Inventory Value\"},\"Name\":\"inv.Total_Inventory_Value\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Inventory Value'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 710.00,
+          "y": 185.00,
+          "z": 17000.00
+        },
+        {
+          "config": "{\"name\":\"31bd50be38db47d0\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":315,\"z\":21000,\"width\":600,\"height\":370}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"sm.CATEGORY\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(GOLD_MART_SALES_SUMMARY.GROSS_REVENUE)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"sm\",\"Entity\":\"GOLD_MART_SALES_SUMMARY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"CATEGORY\"},\"Name\":\"sm.CATEGORY\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"GROSS_REVENUE\"}},\"Function\":0},\"Name\":\"Sum(GOLD_MART_SALES_SUMMARY.GROSS_REVENUE)\",\"NativeReferenceName\":\"GROSS_REVENUE\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"GROSS_REVENUE\"}},\"Function\":0}}}]},\"hasDefaultSort\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue by Category'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 370.00,
+          "width": 600.00,
+          "x": 20.00,
+          "y": 315.00,
+          "z": 21000.00
+        },
+        {
+          "config": "{\"name\":\"44da3d9421e94751\",\"layouts\":[{\"id\":0,\"position\":{\"x\":250,\"y\":185,\"z\":13000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Conversion_Rate_%\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Conversion Rate %\"},\"Name\":\"mkt.Conversion_Rate_%\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Lead Conv. %'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 250.00,
+          "y": 185.00,
+          "z": 13000.00
+        },
+        {
+          "config": "{\"name\":\"5866f6f6152a4c6a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":940,\"y\":55,\"z\":9000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"hr.Active_Employees\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"hr\",\"Entity\":\"GOLD_FACT_HR_METRICS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"hr\"}},\"Property\":\"Active Employees\"},\"Name\":\"hr.Active_Employees\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Active Employees'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 940.00,
+          "y": 55.00,
+          "z": 9000.00
+        },
+        {
+          "config": "{\"name\":\"58ed7d4858104814\",\"layouts\":[{\"id\":0,\"position\":{\"x\":480,\"y\":185,\"z\":15000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Avg_ROAS\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Avg ROAS\"},\"Name\":\"mkt.Avg_ROAS\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg ROAS'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 480.00,
+          "y": 185.00,
+          "z": 15000.00
+        },
+        {
+          "config": "{\"name\":\"5a7e1a84b97545e0\",\"layouts\":[{\"id\":0,\"position\":{\"x\":250,\"y\":55,\"z\":3000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Order_Count\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Order Count\"},\"Name\":\"fo.Order_Count\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Orders'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 250.00,
+          "y": 55.00,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"5dd471ad41bd4dc5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":25000,\"width\":1240,\"height\":38}}],\"singleVisual\":{\"visualType\":\"textbox\",\"vcObjects\":{\"general\":[{\"properties\":{}}]}}}",
+          "filters": "[]",
+          "height": 38.00,
+          "width": 1240.00,
+          "x": 20.00,
+          "y": 10.00,
+          "z": 25000.00
+        },
+        {
+          "config": "{\"name\":\"686190e5a0814942\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":55,\"z\":1000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Total_Revenue\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Total Revenue\"},\"Name\":\"fo.Total_Revenue\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Revenue'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 20.00,
+          "y": 55.00,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"747e7d5f1e5142c1\",\"layouts\":[{\"id\":0,\"position\":{\"x\":710,\"y\":55,\"z\":7000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Avg_Order_Value\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Avg Order Value\"},\"Name\":\"fo.Avg_Order_Value\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg Order Value'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 710.00,
+          "y": 55.00,
+          "z": 7000.00
+        },
+        {
+          "config": "{\"name\":\"8c1753fcbcb948f7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":185,\"z\":11000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Total_Leads\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Total Leads\"},\"Name\":\"mkt.Total_Leads\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Leads'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 20.00,
+          "y": 185.00,
+          "z": 11000.00
+        },
+        {
+          "config": "{\"name\":\"90c67199f9794510\",\"layouts\":[{\"id\":0,\"position\":{\"x\":940,\"y\":185,\"z\":19000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"inv.OOS_SKU_Count\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"OOS SKU Count\"},\"Name\":\"inv.OOS_SKU_Count\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'OOS SKUs'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 940.00,
+          "y": 185.00,
+          "z": 19000.00
+        },
+        {
+          "config": "{\"name\":\"fd739fe4be23465a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":660,\"y\":315,\"z\":23000,\"width\":600,\"height\":370}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"sm.STORE_TYPE\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(GOLD_MART_SALES_SUMMARY.ORDER_COUNT)\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"sm\",\"Entity\":\"GOLD_MART_SALES_SUMMARY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"STORE_TYPE\"},\"Name\":\"sm.STORE_TYPE\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"ORDER_COUNT\"}},\"Function\":0},\"Name\":\"Sum(GOLD_MART_SALES_SUMMARY.ORDER_COUNT)\",\"NativeReferenceName\":\"ORDER_COUNT\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"ORDER_COUNT\"}},\"Function\":0}}}]},\"hasDefaultSort\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Orders by Store Type'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 370.00,
+          "width": 600.00,
+          "x": 660.00,
+          "y": 315.00,
+          "z": 23000.00
+        }
+      ],
+      "width": 960.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Marketing",
+      "displayOption": 0,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "Marketing",
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"11f68e34cfcf46af\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":185,\"z\":79000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"mkt.CAMPAIGN_TYPE\",\"active\":true}],\"Y\":[{\"queryRef\":\"mkt.TOTAL_LEADS\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"CAMPAIGN_TYPE\"},\"Name\":\"mkt.CAMPAIGN_TYPE\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"TOTAL_LEADS\"},\"Name\":\"mkt.TOTAL_LEADS\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"TOTAL_LEADS\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Leads by Campaign Type'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 185.00,
+          "z": 79000.00
+        },
+        {
+          "config": "{\"name\":\"156e62448d744834\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":455,\"z\":85000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"mkt.BUDGET_TIER\",\"active\":true}],\"Y\":[{\"queryRef\":\"mkt.ACTUAL_SPEND_USD\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"BUDGET_TIER\"},\"Name\":\"mkt.BUDGET_TIER\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"ACTUAL_SPEND_USD\"},\"Name\":\"mkt.ACTUAL_SPEND_USD\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"ACTUAL_SPEND_USD\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Spend by Budget Tier'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 455.00,
+          "z": 85000.00
+        },
+        {
+          "config": "{\"name\":\"2f91ba29f9ee4f7f\",\"layouts\":[{\"id\":0,\"position\":{\"x\":940,\"y\":55,\"z\":75000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Avg_ROAS\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Avg ROAS\"},\"Name\":\"mkt.Avg_ROAS\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg ROAS'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 940.00,
+          "y": 55.00,
+          "z": 75000.00
+        },
+        {
+          "config": "{\"name\":\"3fef69722fc74428\",\"layouts\":[{\"id\":0,\"position\":{\"x\":710,\"y\":55,\"z\":73000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Total_Ad_Spend\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Total Ad Spend\"},\"Name\":\"mkt.Total_Ad_Spend\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Ad Spend'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 710.00,
+          "y": 55.00,
+          "z": 73000.00
+        },
+        {
+          "config": "{\"name\":\"508ef35d0f694b36\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":455,\"z\":83000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"mkt.CAMPAIGN_TYPE\",\"active\":true}],\"Y\":[{\"queryRef\":\"mkt.ROAS\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"CAMPAIGN_TYPE\"},\"Name\":\"mkt.CAMPAIGN_TYPE\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"ROAS\"},\"Name\":\"mkt.ROAS\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"ROAS\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'ROAS by Campaign Type'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 455.00,
+          "z": 83000.00
+        },
+        {
+          "config": "{\"name\":\"61681226480e4209\",\"layouts\":[{\"id\":0,\"position\":{\"x\":480,\"y\":55,\"z\":71000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Conversion_Rate_%\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Conversion Rate %\"},\"Name\":\"mkt.Conversion_Rate_%\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Conv. Rate %'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 480.00,
+          "y": 55.00,
+          "z": 71000.00
+        },
+        {
+          "config": "{\"name\":\"e8e6c0b25d2f4028\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":185,\"z\":81000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"mkt.CAMPAIGN_GOAL\",\"active\":true}],\"Y\":[{\"queryRef\":\"mkt.CONVERTED_REVENUE\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"CAMPAIGN_GOAL\"},\"Name\":\"mkt.CAMPAIGN_GOAL\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"CONVERTED_REVENUE\"},\"Name\":\"mkt.CONVERTED_REVENUE\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"CONVERTED_REVENUE\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Converted Revenue by Goal'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 185.00,
+          "z": 81000.00
+        },
+        {
+          "config": "{\"name\":\"e9de89ccdbbb4a5d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":250,\"y\":55,\"z\":69000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Total_Leads\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Total Leads\"},\"Name\":\"mkt.Total_Leads\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Leads'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 250.00,
+          "y": 55.00,
+          "z": 69000.00
+        },
+        {
+          "config": "{\"name\":\"ed4743cccec84785\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":77000,\"width\":1240,\"height\":38}}],\"singleVisual\":{\"visualType\":\"textbox\",\"vcObjects\":{\"general\":[{\"properties\":{}}]}}}",
+          "filters": "[]",
+          "height": 38.00,
+          "width": 1240.00,
+          "x": 20.00,
+          "y": 10.00,
+          "z": 77000.00
+        },
+        {
+          "config": "{\"name\":\"fabbf920d3654171\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":55,\"z\":67000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"mkt.Total_Campaigns\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"mkt\",\"Entity\":\"GOLD_FACT_CAMPAIGN_PERFORMANCE\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"mkt\"}},\"Property\":\"Total Campaigns\"},\"Name\":\"mkt.Total_Campaigns\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Campaigns'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 20.00,
+          "y": 55.00,
+          "z": 67000.00
+        }
+      ],
+      "width": 960.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Retail",
+      "displayOption": 0,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "Retail",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"2070da724e9a427b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":480,\"y\":55,\"z\":31000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Avg_Order_Value\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Avg Order Value\"},\"Name\":\"fo.Avg_Order_Value\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Avg Order Value'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 480.00,
+          "y": 55.00,
+          "z": 31000.00
+        },
+        {
+          "config": "{\"name\":\"25715f2a0289465c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":185,\"z\":41000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"sm.STORE_TYPE\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(GOLD_MART_SALES_SUMMARY.ORDER_COUNT)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"sm\",\"Entity\":\"GOLD_MART_SALES_SUMMARY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"STORE_TYPE\"},\"Name\":\"sm.STORE_TYPE\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"ORDER_COUNT\"}},\"Function\":0},\"Name\":\"Sum(GOLD_MART_SALES_SUMMARY.ORDER_COUNT)\",\"NativeReferenceName\":\"ORDER_COUNT\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"ORDER_COUNT\"}},\"Function\":0}}}]},\"hasDefaultSort\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Orders by Store Type'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 185.00,
+          "z": 41000.00
+        },
+        {
+          "config": "{\"name\":\"2a6d18034dec48b4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":455,\"z\":43000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"sm.PRICE_TIER\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(GOLD_MART_SALES_SUMMARY.NET_REVENUE)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"sm\",\"Entity\":\"GOLD_MART_SALES_SUMMARY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"PRICE_TIER\"},\"Name\":\"sm.PRICE_TIER\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"NET_REVENUE\"}},\"Function\":0},\"Name\":\"Sum(GOLD_MART_SALES_SUMMARY.NET_REVENUE)\",\"NativeReferenceName\":\"NET_REVENUE\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"NET_REVENUE\"}},\"Function\":0}}}]},\"hasDefaultSort\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Net Revenue by Price Tier'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 455.00,
+          "z": 43000.00
+        },
+        {
+          "config": "{\"name\":\"4470b101762d4deb\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":55,\"z\":27000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Total_Revenue\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Total Revenue\"},\"Name\":\"fo.Total_Revenue\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Total Revenue'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 20.00,
+          "y": 55.00,
+          "z": 27000.00
+        },
+        {
+          "config": "{\"name\":\"552f08f8537b4dd2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":455,\"z\":45000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"sm.SUBCATEGORY\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(GOLD_MART_SALES_SUMMARY.UNITS_SOLD)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"sm\",\"Entity\":\"GOLD_MART_SALES_SUMMARY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"SUBCATEGORY\"},\"Name\":\"sm.SUBCATEGORY\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"UNITS_SOLD\"}},\"Function\":0},\"Name\":\"Sum(GOLD_MART_SALES_SUMMARY.UNITS_SOLD)\",\"NativeReferenceName\":\"UNITS_SOLD\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"UNITS_SOLD\"}},\"Function\":0}}}]},\"hasDefaultSort\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Units Sold by Subcategory'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 455.00,
+          "z": 45000.00
+        },
+        {
+          "config": "{\"name\":\"57ce05eca1924be5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":710,\"y\":55,\"z\":33000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Unique_Customers\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Unique Customers\"},\"Name\":\"fo.Unique_Customers\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Unique Customers'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 710.00,
+          "y": 55.00,
+          "z": 33000.00
+        },
+        {
+          "config": "{\"name\":\"5c7c9f10a4244ea3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":940,\"y\":55,\"z\":35000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"foi.Gross_Revenue\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"foi\",\"Entity\":\"GOLD_FACT_ORDER_ITEMS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"foi\"}},\"Property\":\"Gross Revenue\"},\"Name\":\"foi.Gross_Revenue\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Gross Revenue'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 940.00,
+          "y": 55.00,
+          "z": 35000.00
+        },
+        {
+          "config": "{\"name\":\"5ecb1349361f4ee9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":37000,\"width\":1240,\"height\":38}}],\"singleVisual\":{\"visualType\":\"textbox\",\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"\"}]}]}}]},\"vcObjects\":{\"general\":[{\"properties\":{}}]}}}",
+          "filters": "[]",
+          "height": 38.00,
+          "width": 1240.00,
+          "x": 20.00,
+          "y": 10.00,
+          "z": 37000.00
+        },
+        {
+          "config": "{\"name\":\"b2ff3822d21b462d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":185,\"z\":39000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"sm.CATEGORY\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(GOLD_MART_SALES_SUMMARY.GROSS_REVENUE)\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"sm\",\"Entity\":\"GOLD_MART_SALES_SUMMARY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"CATEGORY\"},\"Name\":\"sm.CATEGORY\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"GROSS_REVENUE\"}},\"Function\":0},\"Name\":\"Sum(GOLD_MART_SALES_SUMMARY.GROSS_REVENUE)\",\"NativeReferenceName\":\"GROSS_REVENUE\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"sm\"}},\"Property\":\"GROSS_REVENUE\"}},\"Function\":0}}}]},\"hasDefaultSort\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Revenue by Category'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 185.00,
+          "z": 39000.00
+        },
+        {
+          "config": "{\"name\":\"f116887142e4414b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":250,\"y\":55,\"z\":29000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"fo.Order_Count\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"fo\",\"Entity\":\"GOLD_FACT_ORDERS\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"fo\"}},\"Property\":\"Order Count\"},\"Name\":\"fo.Order_Count\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Orders'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 250.00,
+          "y": 55.00,
+          "z": 29000.00
+        }
+      ],
+      "width": 960.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Supply Chain",
+      "displayOption": 0,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "SupplyChain",
+      "ordinal": 4,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"0dfec6e9e30f49c6\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":455,\"z\":105000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"inv.PRIMARY_SUPPLIER_TIER\",\"active\":true}],\"Y\":[{\"queryRef\":\"inv.INVENTORY_VALUE\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"PRIMARY_SUPPLIER_TIER\"},\"Name\":\"inv.PRIMARY_SUPPLIER_TIER\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"INVENTORY_VALUE\"},\"Name\":\"inv.INVENTORY_VALUE\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"INVENTORY_VALUE\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Inventory by Supplier Tier'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 455.00,
+          "z": 105000.00
+        },
+        {
+          "config": "{\"name\":\"119a96be286244fd\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":185,\"z\":99000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"inv.CATEGORY\",\"active\":true}],\"Y\":[{\"queryRef\":\"inv.INVENTORY_VALUE\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"CATEGORY\"},\"Name\":\"inv.CATEGORY\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"INVENTORY_VALUE\"},\"Name\":\"inv.INVENTORY_VALUE\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"INVENTORY_VALUE\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Inventory Value by Category'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 185.00,
+          "z": 99000.00
+        },
+        {
+          "config": "{\"name\":\"378e0760ab7844bc\",\"layouts\":[{\"id\":0,\"position\":{\"x\":250,\"y\":55,\"z\":89000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"inv.Total_Units_on_Hand\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"Total Units on Hand\"},\"Name\":\"inv.Total_Units_on_Hand\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Units on Hand'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 250.00,
+          "y": 55.00,
+          "z": 89000.00
+        },
+        {
+          "config": "{\"name\":\"3dc6fe77c94943ab\",\"layouts\":[{\"id\":0,\"position\":{\"x\":940,\"y\":55,\"z\":95000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"inv.Low_Stock_SKU_Count\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"Low Stock SKU Count\"},\"Name\":\"inv.Low_Stock_SKU_Count\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Low Stock SKUs'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 940.00,
+          "y": 55.00,
+          "z": 95000.00
+        },
+        {
+          "config": "{\"name\":\"52da433773d84718\",\"layouts\":[{\"id\":0,\"position\":{\"x\":710,\"y\":55,\"z\":93000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"inv.OOS_SKU_Count\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"OOS SKU Count\"},\"Name\":\"inv.OOS_SKU_Count\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'OOS SKUs'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 710.00,
+          "y": 55.00,
+          "z": 93000.00
+        },
+        {
+          "config": "{\"name\":\"5b46d2f478e543d3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":480,\"y\":55,\"z\":91000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"inv.Distinct_SKUs\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"Distinct SKUs\"},\"Name\":\"inv.Distinct_SKUs\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Distinct SKUs'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 480.00,
+          "y": 55.00,
+          "z": 91000.00
+        },
+        {
+          "config": "{\"name\":\"6930e64fe51c43f8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":97000,\"width\":1240,\"height\":38}}],\"singleVisual\":{\"visualType\":\"textbox\",\"vcObjects\":{\"general\":[{\"properties\":{}}]}}}",
+          "filters": "[]",
+          "height": 38.00,
+          "width": 1240.00,
+          "x": 20.00,
+          "y": 10.00,
+          "z": 97000.00
+        },
+        {
+          "config": "{\"name\":\"9f0fab26242b4853\",\"layouts\":[{\"id\":0,\"position\":{\"x\":620,\"y\":185,\"z\":101000,\"width\":640,\"height\":250}}],\"singleVisual\":{\"visualType\":\"barChart\",\"projections\":{\"Category\":[{\"queryRef\":\"inv.STOCK_STATUS\",\"active\":true}],\"Y\":[{\"queryRef\":\"inv.QUANTITY_ON_HAND\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"STOCK_STATUS\"},\"Name\":\"inv.STOCK_STATUS\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"QUANTITY_ON_HAND\"},\"Name\":\"inv.QUANTITY_ON_HAND\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"QUANTITY_ON_HAND\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Units by Stock Status'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 640.00,
+          "x": 620.00,
+          "y": 185.00,
+          "z": 101000.00
+        },
+        {
+          "config": "{\"name\":\"b1f4fd62caca4c0a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":455,\"z\":103000,\"width\":580,\"height\":250}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"inv.PRICE_TIER\",\"active\":true}],\"Y\":[{\"queryRef\":\"inv.INVENTORY_VALUE\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"PRICE_TIER\"},\"Name\":\"inv.PRICE_TIER\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"INVENTORY_VALUE\"},\"Name\":\"inv.INVENTORY_VALUE\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"INVENTORY_VALUE\"}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Inventory by Price Tier'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 250.00,
+          "width": 580.00,
+          "x": 20.00,
+          "y": 455.00,
+          "z": 103000.00
+        },
+        {
+          "config": "{\"name\":\"c0245282299248a2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":55,\"z\":87000,\"width\":210,\"height\":110}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"inv.Total_Inventory_Value\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"inv\",\"Entity\":\"GOLD_FACT_INVENTORY\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"inv\"}},\"Property\":\"Total Inventory Value\"},\"Name\":\"inv.Total_Inventory_Value\"}]},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Inventory Value'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 110.00,
+          "width": 210.00,
+          "x": 20.00,
+          "y": 55.00,
+          "z": 87000.00
+        }
+      ],
+      "width": 960.00
+    }
+  ]
+}

@@ -1,0 +1,493 @@
+version: 2
+
+unit_tests:
+
+  # ── gold_dim_customers ──────────────────────────────────────────────────────
+  - name: ut_gold_dim_customers_tier_enrichment
+    description: >
+      Loyalty tier config from the seed is joined and correct discount/points values
+      appear on the customer record.
+    model: gold_dim_customers
+    given:
+      - input: ref('silver_customers')
+        rows:
+          - customer_id: 1
+            full_name: "Alice Smith"
+            first_name: "Alice"
+            last_name: "Smith"
+            email: "alice@example.com"
+            phone: "555-0001"
+            date_of_birth: "1990-05-15"
+            gender: "F"
+            age_bucket: "25-34"
+            city: "Boston"
+            state: "MA"
+            country: "US"
+            postal_code: "02101"
+            loyalty_tier: "GOLD"
+            registration_date: "2020-01-01"
+            is_active: true
+            is_profile_complete: true
+            created_at: "2020-01-01 00:00:00"
+            updated_at: "2020-01-01 00:00:00"
+          - customer_id: 2
+            full_name: "Bob Jones"
+            first_name: "Bob"
+            last_name: "Jones"
+            email: "bob@example.com"
+            phone: "555-0002"
+            date_of_birth: "1985-03-22"
+            gender: "M"
+            age_bucket: "35-44"
+            city: "Chicago"
+            state: "IL"
+            country: "US"
+            postal_code: "60601"
+            loyalty_tier: "BRONZE"
+            registration_date: "2021-06-01"
+            is_active: true
+            is_profile_complete: true
+            created_at: "2021-06-01 00:00:00"
+            updated_at: "2021-06-01 00:00:00"
+
+      - input: ref('loyalty_tier_config')
+        rows:
+          - tier_name: "BRONZE"
+            min_annual_spend: 0
+            discount_pct: 0
+            free_shipping: false
+            priority_support: false
+            points_multiplier: 1.0
+          - tier_name: "GOLD"
+            min_annual_spend: 2000
+            discount_pct: 10
+            free_shipping: true
+            priority_support: false
+            points_multiplier: 2.0
+
+    expect:
+      rows:
+        - customer_id: 1
+          loyalty_tier: "GOLD"
+          discount_pct: 10
+          free_shipping: true
+          points_multiplier: 2.0
+          is_active: true
+        - customer_id: 2
+          loyalty_tier: "BRONZE"
+          discount_pct: 0
+          free_shipping: false
+          points_multiplier: 1.0
+          is_active: true
+
+  # ── gold_dim_products ───────────────────────────────────────────────────────
+  - name: ut_gold_dim_products_passthrough
+    description: >
+      All silver product columns, including the derived gross_margin_pct and
+      price_tier, pass through unchanged to the gold dimension.
+    model: gold_dim_products
+    given:
+      - input: ref('silver_products')
+        rows:
+          - product_id: 1
+            sku: "SKU-0000001"
+            product_name: "NovaTech Laptop Pro"
+            category: "Electronics"
+            subcategory: "Laptops"
+            brand: "NovaTech"
+            unit_cost: 400.0000
+            unit_price: 1000.0000
+            gross_margin_pct: 60.00
+            price_tier: "PREMIUM"
+            weight_kg: 2.500
+            is_active: true
+            launch_date: "2022-01-15"
+            created_at: "2022-01-15 00:00:00"
+            updated_at: "2022-01-15 00:00:00"
+          - product_id: 2
+            sku: "SKU-0000002"
+            product_name: "EcoWave Water Bottle"
+            category: "Sports"
+            subcategory: "Outdoor"
+            brand: "EcoWave"
+            unit_cost: 5.0000
+            unit_price: 15.0000
+            gross_margin_pct: 66.67
+            price_tier: "LOW"
+            weight_kg: 0.300
+            is_active: true
+            launch_date: "2021-03-01"
+            created_at: "2021-03-01 00:00:00"
+            updated_at: "2021-03-01 00:00:00"
+
+    expect:
+      rows:
+        - product_id: 1
+          sku: "SKU-0000001"
+          category: "Electronics"
+          gross_margin_pct: 60.00
+          price_tier: "PREMIUM"
+        - product_id: 2
+          sku: "SKU-0000002"
+          category: "Sports"
+          gross_margin_pct: 66.67
+          price_tier: "LOW"
+
+  # ── gold_dim_stores ─────────────────────────────────────────────────────────
+  - name: ut_gold_dim_stores_passthrough
+    description: >
+      Store attributes and the derived years_open field pass through from silver
+      to gold unchanged.
+    model: gold_dim_stores
+    given:
+      - input: ref('silver_stores')
+        rows:
+          - store_id: 1
+            store_code: "STR-00001"
+            store_name: "Manhattan Flagship"
+            store_type: "PHYSICAL"
+            city: "New York"
+            state: "NY"
+            country: "US"
+            postal_code: "10001"
+            open_date: "2018-03-15"
+            years_open: 7
+            is_active: true
+            created_at: "2018-03-15 00:00:00"
+            updated_at: "2018-03-15 00:00:00"
+          - store_id: 2
+            store_code: "STR-00002"
+            store_name: "Online Store"
+            store_type: "ONLINE"
+            city: "N/A"
+            state: "N/A"
+            country: "US"
+            postal_code: "00000"
+            open_date: "2015-01-01"
+            years_open: 10
+            is_active: true
+            created_at: "2015-01-01 00:00:00"
+            updated_at: "2015-01-01 00:00:00"
+
+    expect:
+      rows:
+        - store_id: 1
+          store_name: "Manhattan Flagship"
+          store_type: "PHYSICAL"
+          years_open: 7
+          is_active: true
+        - store_id: 2
+          store_name: "Online Store"
+          store_type: "ONLINE"
+          years_open: 10
+          is_active: true
+
+  # ── gold_fact_orders ────────────────────────────────────────────────────────
+  - name: ut_gold_fact_orders_payment_join_and_flags
+    description: >
+      Verifies the payment label seed join surfaces payment_category on the fact,
+      and that is_completed / is_void flags reflect order_status correctly.
+    model: gold_fact_orders
+    given:
+      - input: ref('silver_orders')
+        rows:
+          - order_id: 1
+            customer_id: 10
+            store_id: 5
+            order_date: "2023-06-15"
+            order_status: "DELIVERED"
+            payment_method: "CREDIT_CARD"
+            shipping_city: "New York"
+            shipping_state: "NY"
+            shipping_country: "US"
+            order_year: 2023
+            order_quarter: 2
+            order_month: "2023-06-01"
+            order_day_of_week: 4
+            is_completed: true
+            is_void: false
+            has_discount: false
+            subtotal_amount: 200.0000
+            discount_amount: 0.0000
+            tax_amount: 16.0000
+            total_amount: 216.0000
+            created_at: "2023-06-15 10:00:00"
+            updated_at: "2023-06-15 10:00:00"
+          - order_id: 2
+            customer_id: 20
+            store_id: 5
+            order_date: "2023-06-20"
+            order_status: "CANCELLED"
+            payment_method: "PAYPAL"
+            shipping_city: "Boston"
+            shipping_state: "MA"
+            shipping_country: "US"
+            order_year: 2023
+            order_quarter: 2
+            order_month: "2023-06-01"
+            order_day_of_week: 2
+            is_completed: false
+            is_void: true
+            has_discount: false
+            subtotal_amount: 80.0000
+            discount_amount: 0.0000
+            tax_amount: 6.4000
+            total_amount: 86.4000
+            created_at: "2023-06-20 09:00:00"
+            updated_at: "2023-06-20 09:00:00"
+
+      - input: ref('gold_dim_customers')
+        rows:
+          - customer_id: 10
+            customer_key: "cust_key_10"
+          - customer_id: 20
+            customer_key: "cust_key_20"
+
+      - input: ref('gold_dim_stores')
+        rows:
+          - store_id: 5
+            store_key: "store_key_5"
+
+      - input: ref('gold_dim_date')
+        rows:
+          - calendar_date: "2023-06-15"
+            date_key: 20230615
+          - calendar_date: "2023-06-20"
+            date_key: 20230620
+
+      - input: ref('payment_method_labels')
+        rows:
+          - payment_method_code: "CREDIT_CARD"
+            payment_method_label: "Credit Card"
+            payment_category: "Card"
+            is_digital: false
+          - payment_method_code: "PAYPAL"
+            payment_method_label: "PayPal"
+            payment_category: "Digital Wallet"
+            is_digital: true
+
+    expect:
+      rows:
+        - order_id: 1
+          payment_method: "CREDIT_CARD"
+          payment_method_label: "Credit Card"
+          payment_category: "Card"
+          is_digital_payment: false
+          is_completed: true
+          is_void: false
+          total_amount: 216.0000
+        - order_id: 2
+          payment_method: "PAYPAL"
+          payment_method_label: "PayPal"
+          payment_category: "Digital Wallet"
+          is_digital_payment: true
+          is_completed: false
+          is_void: true
+          total_amount: 86.4000
+
+  # ── gold_fact_order_items ───────────────────────────────────────────────────
+  - name: ut_gold_fact_order_items_gross_revenue
+    description: >
+      gross_revenue = quantity * unit_price.  Confirms the derived measure is
+      computed correctly before discount is applied.
+    model: gold_fact_order_items
+    given:
+      - input: ref('silver_order_items')
+        rows:
+          - order_item_id: 1
+            order_id: 1
+            product_id: 42
+            quantity: 3
+            unit_price: 50.0000
+            discount_amount: 15.0000
+            line_total: 135.0000
+            discount_pct: 10.00
+            created_at: "2023-06-15 10:00:00"
+            updated_at: "2023-06-15 10:00:00"
+          - order_item_id: 2
+            order_id: 1
+            product_id: 99
+            quantity: 1
+            unit_price: 200.0000
+            discount_amount: 0.0000
+            line_total: 200.0000
+            discount_pct: 0.00
+            created_at: "2023-06-15 10:00:00"
+            updated_at: "2023-06-15 10:00:00"
+
+      - input: ref('gold_fact_orders')
+        rows:
+          - order_id: 1
+            order_key: "order_key_001"
+            customer_key: "cust_key_10"
+            store_key: "store_key_5"
+            order_date_key: 20230615
+
+      - input: ref('gold_dim_products')
+        rows:
+          - product_id: 42
+            product_key: "prod_key_42"
+          - product_id: 99
+            product_key: "prod_key_99"
+
+    expect:
+      rows:
+        - order_item_id: 1
+          quantity: 3
+          unit_price: 50.0000
+          line_total: 135.0000
+          gross_revenue: 150.0000
+        - order_item_id: 2
+          quantity: 1
+          unit_price: 200.0000
+          line_total: 200.0000
+          gross_revenue: 200.0000
+
+  # ── gold_dim_customers_history (SCD2) ───────────────────────────────────────
+  - name: ut_gold_dim_customers_history_scd2_flags
+    description: >
+      is_current_record is true only for the open-ended record (dbt_valid_to IS NULL).
+      Verifies the SCD2 snapshot expiry logic is surfaced correctly.
+    model: gold_dim_customers_history
+    given:
+      - input: ref('customers_scd2')
+        rows:
+          - customer_id: 1
+            first_name: "Alice"
+            last_name: "Smith"
+            email: "alice@old.com"
+            loyalty_tier: "SILVER"
+            is_active: true
+            city: "Boston"
+            state: "MA"
+            country: "US"
+            postal_code: "02101"
+            registration_date: "2020-01-01"
+            updated_at: "2020-01-01 00:00:00"
+            dbt_scd_id: "scd_record_1"
+            dbt_updated_at: "2020-01-01 00:00:00"
+            dbt_valid_from: "2020-01-01 00:00:00"
+            dbt_valid_to: "2023-06-01 00:00:00"
+          - customer_id: 1
+            first_name: "Alice"
+            last_name: "Smith"
+            email: "alice@new.com"
+            loyalty_tier: "GOLD"
+            is_active: true
+            city: "Boston"
+            state: "MA"
+            country: "US"
+            postal_code: "02101"
+            registration_date: "2020-01-01"
+            updated_at: "2023-06-01 00:00:00"
+            dbt_scd_id: "scd_record_2"
+            dbt_updated_at: "2023-06-01 00:00:00"
+            dbt_valid_from: "2023-06-01 00:00:00"
+            dbt_valid_to: null
+
+    expect:
+      rows:
+        - customer_id: 1
+          email: "alice@old.com"
+          loyalty_tier: "SILVER"
+          is_current_record: false
+        - customer_id: 1
+          email: "alice@new.com"
+          loyalty_tier: "GOLD"
+          is_current_record: true
+
+  # ── gold_mart_sales_summary ─────────────────────────────────────────────────
+  - name: ut_gold_mart_sales_summary_aggregation
+    description: >
+      Two order items in the same month / store / category aggregate correctly:
+      order_count=2, units_sold=5, net_revenue=50, cancelled_orders=0.
+    model: gold_mart_sales_summary
+    given:
+      - input: ref('gold_fact_order_items')
+        rows:
+          - order_item_id: 1
+            order_item_key: "oik_1"
+            order_key: "ok_1"
+            order_date_key: 20230101
+            store_key: "sk_1"
+            product_key: "pk_1"
+            customer_key: "ck_1"
+            quantity: 2
+            unit_price: 10.0000
+            discount_amount: 0.0000
+            discount_pct: 0.00
+            line_total: 20.0000
+            gross_revenue: 20.0000
+            created_at: "2023-01-01 00:00:00"
+            updated_at: "2023-01-01 00:00:00"
+          - order_item_id: 2
+            order_item_key: "oik_2"
+            order_key: "ok_2"
+            order_date_key: 20230101
+            store_key: "sk_1"
+            product_key: "pk_1"
+            customer_key: "ck_2"
+            quantity: 3
+            unit_price: 10.0000
+            discount_amount: 0.0000
+            discount_pct: 0.00
+            line_total: 30.0000
+            gross_revenue: 30.0000
+            created_at: "2023-01-01 00:00:00"
+            updated_at: "2023-01-01 00:00:00"
+
+      - input: ref('gold_fact_orders')
+        rows:
+          - order_id: 1
+            order_key: "ok_1"
+            customer_key: "ck_1"
+            store_key: "sk_1"
+            order_date_key: 20230101
+            is_void: false
+            total_amount: 20.0000
+          - order_id: 2
+            order_key: "ok_2"
+            customer_key: "ck_2"
+            store_key: "sk_1"
+            order_date_key: 20230101
+            is_void: false
+            total_amount: 30.0000
+
+      - input: ref('gold_dim_date')
+        rows:
+          - date_key: 20230101
+            year_number: 2023
+            month_number: 1
+            month_name: "January"
+            year_month: "2023-01"
+
+      - input: ref('gold_dim_stores')
+        rows:
+          - store_key: "sk_1"
+            store_name: "Test Store"
+            store_type: "PHYSICAL"
+            city: "New York"
+            country: "US"
+
+      - input: ref('gold_dim_products')
+        rows:
+          - product_key: "pk_1"
+            category: "Electronics"
+            subcategory: "Smartphones"
+            price_tier: "MID"
+
+    expect:
+      rows:
+        - order_year: 2023
+          order_month_number: 1
+          order_month_name: "January"
+          store_name: "Test Store"
+          category: "Electronics"
+          subcategory: "Smartphones"
+          order_count: 2
+          unique_customers: 2
+          units_sold: 5
+          gross_revenue: 50.0000
+          total_discount: 0.0000
+          net_revenue: 50.0000
+          cancelled_orders: 0

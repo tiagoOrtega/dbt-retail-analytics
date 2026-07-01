@@ -1,0 +1,15 @@
+target/
+dbt_packages/
+logs/
+.venv/
+*.pyc
+__pycache__/
+.env
+.env.*
+.dbt/
+
+# Power BI local-only files (not part of the project definition)
+powerbi/**/.pbi/cache.abf
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/editorSettings.json
+

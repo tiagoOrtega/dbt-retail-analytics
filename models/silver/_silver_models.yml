@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: silver_customers
+    description: >
+      Cleaned customer dimension. Deduplicates on customer_id keeping the latest record,
+      enriches with derived age bucket and full_name, and flags incomplete profiles.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: full_name
+        tests: [not_null]
+      - name: email
+        tests: [unique, not_null]
+      - name: age_bucket
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["<18", "18-24", "25-34", "35-44", "45-54", "55-64", "65+", "UNKNOWN"]
+      - name: loyalty_tier
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["BRONZE", "SILVER", "GOLD", "PLATINUM"]
+
+  - name: silver_products
+    description: >
+      Cleaned product dimension. Removes discontinued products flagged inactive for >1 year,
+      adds gross_margin_pct derived from unit_cost and unit_price.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: sku
+        tests: [unique, not_null]
+      - name: gross_margin_pct
+        description: "(unit_price - unit_cost) / unit_price * 100"
+
+  - name: silver_stores
+    description: "Cleaned store dimension. Only active stores."
+    columns:
+      - name: store_id
+        tests: [unique, not_null]
+
+  - name: silver_orders
+    description: >
+      Cleaned orders. Filters out test/voided records,
+      derives order_year_month for partitioning, and validates financial totals.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_customers')
+                field: customer_id
+      - name: store_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_stores')
+                field: store_id
+      - name: order_status
+
+  - name: silver_order_items
+    description: "Cleaned order line items with referential integrity checks."
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_orders')
+                field: order_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('silver_products')
+                field: product_id

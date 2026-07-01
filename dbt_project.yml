@@ -1,0 +1,53 @@
+name: dbt_retail
+version: "1.0.0"
+config-version: 2
+
+profile: dbt_retail
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_retail:
+    bronze:
+      +schema: BRONZE
+      +materialized: view
+      +tags: ["bronze"]
+
+    silver:
+      +schema: SILVER
+      +materialized: table
+      +tags: ["silver"]
+      intermediate:
+        +schema: SILVER_INT
+        +materialized: ephemeral
+
+    gold:
+      +schema: GOLD
+      +materialized: table
+      +tags: ["gold"]
+      marts:
+        +schema: GOLD_MART
+        +materialized: table
+      mdm:
+        +schema: GOLD_MDM
+        +materialized: table
+        +tags: ["gold", "mdm"]
+
+seeds:
+  dbt_retail:
+    +schema: SEEDS
+    +quote_columns: false
+
+snapshots:
+  dbt_retail:
+    +target_schema: SNAPSHOTS

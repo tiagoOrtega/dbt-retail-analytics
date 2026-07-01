@@ -1,0 +1,6 @@
+payment_method_code,payment_method_label,payment_category,is_digital
+CREDIT_CARD,Credit Card,Card,false
+DEBIT_CARD,Debit Card,Card,false
+PAYPAL,PayPal,Digital Wallet,true
+APPLE_PAY,Apple Pay,Digital Wallet,true
+CASH,Cash,Cash,false

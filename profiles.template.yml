@@ -1,0 +1,28 @@
+dbt_retail:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <YOUR_ACCOUNT>        # e.g. AFXNUJS-SG28711  (find in Snowflake: Admin → Accounts)
+      user: <YOUR_SNOWFLAKE_USER>
+      password: <YOUR_SNOWFLAKE_PASSWORD>
+      role: ACCOUNTADMIN             # or a role with CREATE SCHEMA / CREATE TABLE privileges
+      database: SAMPLE_DW            # will be created if it doesn't exist
+      warehouse: COMPUTE_WH          # or any active warehouse (PROFILER_APP, etc.)
+      schema: RETAIL                 # default schema; dbt overrides per-model via dbt_project.yml
+      threads: 4
+      client_session_keep_alive: false
+      query_tag: dbt_retail_dev
+
+    prod:
+      type: snowflake
+      account: <YOUR_ACCOUNT>
+      user: <YOUR_SNOWFLAKE_USER>
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"   # read from environment variable in CI/CD
+      role: ACCOUNTADMIN
+      database: SAMPLE_DW
+      warehouse: COMPUTE_WH
+      schema: RETAIL
+      threads: 8
+      client_session_keep_alive: false
+      query_tag: dbt_retail_prod

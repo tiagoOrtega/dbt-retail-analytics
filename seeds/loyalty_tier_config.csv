@@ -1,0 +1,5 @@
+tier_name,min_annual_spend,discount_pct,free_shipping,priority_support,points_multiplier
+BRONZE,0,0,false,false,1.0
+SILVER,500,5,false,false,1.5
+GOLD,2000,10,true,false,2.0
+PLATINUM,5000,15,true,true,3.0

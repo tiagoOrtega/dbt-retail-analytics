@@ -1,0 +1,36 @@
+version: 2
+
+seeds:
+  - name: loyalty_tier_config
+    description: "Static configuration for each customer loyalty tier — thresholds, benefits, and point multipliers."
+    config:
+      schema: SEEDS
+      column_types:
+        tier_name:          varchar
+        min_annual_spend:   number
+        discount_pct:       number
+        free_shipping:      boolean
+        priority_support:   boolean
+        points_multiplier:  float
+    columns:
+      - name: tier_name
+        tests: [unique, not_null]
+      - name: discount_pct
+        tests: [not_null]
+      - name: points_multiplier
+        tests: [not_null]
+
+  - name: payment_method_labels
+    description: "Display labels and categories for each payment method code used in orders."
+    config:
+      schema: SEEDS
+      column_types:
+        payment_method_code:  varchar
+        payment_method_label: varchar
+        payment_category:     varchar
+        is_digital:           boolean
+    columns:
+      - name: payment_method_code
+        tests: [unique, not_null]
+      - name: payment_method_label
+        tests: [not_null]

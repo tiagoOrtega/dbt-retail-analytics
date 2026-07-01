@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: bronze_customers
+    description: "Staged customers — light casting and column rename from RAW_CUSTOMERS."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: email
+        tests: [unique, not_null]
+
+  - name: bronze_products
+    description: "Staged products — light casting and column rename from RAW_PRODUCTS."
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: sku
+        tests: [unique, not_null]
+
+  - name: bronze_stores
+    description: "Staged stores — light casting and column rename from RAW_STORES."
+    columns:
+      - name: store_id
+        tests: [unique, not_null]
+
+  - name: bronze_orders
+    description: "Staged orders — light casting and column rename from RAW_ORDERS."
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: store_id
+        tests: [not_null]
+
+  - name: bronze_order_items
+    description: "Staged order line items — light casting and column rename from RAW_ORDER_ITEMS."
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+      - name: product_id
+        tests: [not_null]

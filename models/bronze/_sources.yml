@@ -1,0 +1,332 @@
+version: 2
+
+sources:
+  # ── RETAIL ───────────────────────────────────────────────────────────────────
+  - name: retail_raw
+    description: "Raw RETAIL source tables in Snowflake — ingested from operational systems."
+    database: SAMPLE_DW
+    schema: RETAIL
+    loader: snowflake_native
+    config:
+      loaded_at_field: UPDATED_AT
+      freshness:
+        warn_after: { count: 24, period: hour }
+        error_after: { count: 48, period: hour }
+
+    tables:
+      - name: RAW_CUSTOMERS
+        description: "Customer master data — one row per customer."
+        columns:
+          - name: CUSTOMER_ID
+            description: "Surrogate primary key."
+            tests: [unique, not_null]
+          - name: FIRST_NAME
+            tests: [not_null]
+          - name: LAST_NAME
+            tests: [not_null]
+          - name: EMAIL
+            tests: [unique, not_null]
+          - name: PHONE
+          - name: DATE_OF_BIRTH
+          - name: GENDER
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["M", "F", "OTHER"]
+          - name: CITY
+          - name: STATE
+          - name: COUNTRY
+          - name: POSTAL_CODE
+          - name: LOYALTY_TIER
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["BRONZE", "SILVER", "GOLD", "PLATINUM"]
+          - name: REGISTRATION_DATE
+          - name: IS_ACTIVE
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_PRODUCTS
+        description: "Product catalogue — one row per SKU."
+        columns:
+          - name: PRODUCT_ID
+            tests: [unique, not_null]
+          - name: SKU
+            tests: [unique, not_null]
+          - name: PRODUCT_NAME
+            tests: [not_null]
+          - name: CATEGORY
+          - name: SUBCATEGORY
+          - name: BRAND
+          - name: UNIT_COST
+          - name: UNIT_PRICE
+          - name: WEIGHT_KG
+          - name: IS_ACTIVE
+          - name: LAUNCH_DATE
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_STORES
+        description: "Physical and online store locations."
+        columns:
+          - name: STORE_ID
+            tests: [unique, not_null]
+          - name: STORE_CODE
+            tests: [unique, not_null]
+          - name: STORE_NAME
+            tests: [not_null]
+          - name: STORE_TYPE
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["PHYSICAL", "ONLINE", "KIOSK"]
+          - name: CITY
+          - name: STATE
+          - name: COUNTRY
+          - name: POSTAL_CODE
+          - name: OPEN_DATE
+          - name: IS_ACTIVE
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_ORDERS
+        description: "Order header — one row per order transaction."
+        columns:
+          - name: ORDER_ID
+            tests: [unique, not_null]
+          - name: CUSTOMER_ID
+            tests: [not_null]
+          - name: STORE_ID
+            tests: [not_null]
+          - name: ORDER_DATE
+            tests: [not_null]
+          - name: ORDER_STATUS
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED", "RETURNED"]
+          - name: PAYMENT_METHOD
+          - name: SHIPPING_ADDRESS_CITY
+          - name: SHIPPING_ADDRESS_STATE
+          - name: SHIPPING_ADDRESS_COUNTRY
+          - name: SUBTOTAL_AMOUNT
+          - name: DISCOUNT_AMOUNT
+          - name: TAX_AMOUNT
+          - name: TOTAL_AMOUNT
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_ORDER_ITEMS
+        description: "Order line items — one row per product per order."
+        columns:
+          - name: ORDER_ITEM_ID
+            tests: [unique, not_null]
+          - name: ORDER_ID
+            tests: [not_null]
+          - name: PRODUCT_ID
+            tests: [not_null]
+          - name: QUANTITY
+            tests: [not_null]
+          - name: UNIT_PRICE
+          - name: DISCOUNT_AMOUNT
+          - name: LINE_TOTAL
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+  # ── HR ───────────────────────────────────────────────────────────────────────
+  - name: hr_raw
+    description: "Raw HR source tables — employees, departments, performance reviews."
+    database: SAMPLE_DW
+    schema: HR
+    loader: snowflake_native
+    config:
+      loaded_at_field: UPDATED_AT
+      freshness:
+        warn_after: { count: 48, period: hour }
+        error_after: { count: 96, period: hour }
+
+    tables:
+      - name: RAW_DEPARTMENTS
+        description: "Company department hierarchy."
+        columns:
+          - name: DEPARTMENT_ID
+            tests: [unique, not_null]
+          - name: DEPARTMENT_NAME
+            tests: [not_null]
+          - name: DEPARTMENT_CATEGORY
+          - name: PARENT_DEPT_ID
+          - name: HEADCOUNT_BUDGET
+          - name: OPEX_BUDGET
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_EMPLOYEES
+        description: "Employee master — one row per employee."
+        columns:
+          - name: EMPLOYEE_ID
+            tests: [unique, not_null]
+          - name: FIRST_NAME
+            tests: [not_null]
+          - name: LAST_NAME
+            tests: [not_null]
+          - name: EMAIL
+            tests: [unique, not_null]
+          - name: HIRE_DATE
+            tests: [not_null]
+          - name: DEPARTMENT_ID
+            tests: [not_null]
+          - name: STATUS
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["ACTIVE", "INACTIVE", "ON_LEAVE"]
+          - name: EMPLOYMENT_TYPE
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["FULL_TIME", "PART_TIME", "CONTRACT"]
+          - name: ANNUAL_SALARY
+          - name: JOB_TITLE
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_PERFORMANCE_REVIEWS
+        description: "Employee performance reviews."
+        columns:
+          - name: REVIEW_ID
+            tests: [unique, not_null]
+          - name: EMPLOYEE_ID
+            tests: [not_null]
+          - name: REVIEW_DATE
+            tests: [not_null]
+          - name: PERFORMANCE_RATING
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: [1, 2, 3, 4, 5]
+          - name: CREATED_AT
+
+  # ── MARKETING ────────────────────────────────────────────────────────────────
+  - name: marketing_raw
+    description: "Raw Marketing source tables — campaigns, leads, ad spend."
+    database: SAMPLE_DW
+    schema: MARKETING
+    loader: snowflake_native
+    config:
+      loaded_at_field: UPDATED_AT
+      freshness:
+        warn_after: { count: 24, period: hour }
+        error_after: { count: 48, period: hour }
+
+    tables:
+      - name: RAW_CAMPAIGNS
+        description: "Marketing campaign definitions."
+        columns:
+          - name: CAMPAIGN_ID
+            tests: [unique, not_null]
+          - name: CAMPAIGN_NAME
+            tests: [not_null]
+          - name: CAMPAIGN_TYPE
+          - name: CAMPAIGN_GOAL
+          - name: START_DATE
+          - name: END_DATE
+          - name: STATUS
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["DRAFT", "ACTIVE", "PAUSED", "COMPLETED"]
+          - name: BUDGET_USD
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_CAMPAIGN_LEADS
+        description: "Leads generated by marketing campaigns."
+        columns:
+          - name: LEAD_ID
+            tests: [unique, not_null]
+          - name: CAMPAIGN_ID
+            tests: [not_null]
+          - name: RETAIL_CUSTOMER_ID
+          - name: LEAD_STATUS
+          - name: IS_CONVERTED
+          - name: CREATED_AT
+
+      - name: RAW_AD_SPEND
+        description: "Daily advertising spend by campaign and channel."
+        columns:
+          - name: SPEND_ID
+            tests: [unique, not_null]
+          - name: CAMPAIGN_ID
+            tests: [not_null]
+          - name: CHANNEL
+          - name: SPEND_DATE
+            tests: [not_null]
+          - name: SPEND_USD
+          - name: IMPRESSIONS
+          - name: CLICKS
+          - name: CREATED_AT
+
+  # ── SUPPLY CHAIN ─────────────────────────────────────────────────────────────
+  - name: supply_chain_raw
+    description: "Raw Supply Chain source tables — suppliers, inventory, purchase orders."
+    database: SAMPLE_DW
+    schema: SUPPLY_CHAIN
+    loader: snowflake_native
+    config:
+      loaded_at_field: UPDATED_AT
+      freshness:
+        warn_after: { count: 48, period: hour }
+        error_after: { count: 96, period: hour }
+
+    tables:
+      - name: RAW_SUPPLIERS
+        description: "Supplier master data."
+        columns:
+          - name: SUPPLIER_ID
+            tests: [unique, not_null]
+          - name: SUPPLIER_NAME
+            tests: [not_null]
+          - name: STATUS
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["ACTIVE", "INACTIVE", "PROBATION"]
+          - name: RATING
+          - name: COUNTRY
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_INVENTORY
+        description: "Inventory snapshot by product and store."
+        columns:
+          - name: INVENTORY_ID
+            tests: [unique, not_null]
+          - name: PRODUCT_ID
+            tests: [not_null]
+          - name: STORE_ID
+            tests: [not_null]
+          - name: QUANTITY_ON_HAND
+          - name: SNAPSHOT_DATE
+            tests: [not_null]
+          - name: CREATED_AT
+          - name: UPDATED_AT
+
+      - name: RAW_PURCHASE_ORDERS
+        description: "Purchase orders sent to suppliers."
+        columns:
+          - name: PO_ID
+            tests: [unique, not_null]
+          - name: SUPPLIER_ID
+            tests: [not_null]
+          - name: PRODUCT_ID
+            tests: [not_null]
+          - name: ORDER_DATE
+            tests: [not_null]
+          - name: STATUS
+            tests:
+              - accepted_values:
+                  arguments:
+                    values: ["DRAFT", "SUBMITTED", "CONFIRMED", "SHIPPED", "RECEIVED", "PARTIAL", "CANCELLED"]
+          - name: CREATED_AT
+          - name: UPDATED_AT
